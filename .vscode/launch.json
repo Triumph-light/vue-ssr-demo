@@ -14,6 +14,13 @@
       "args": ["run", "${relativeFile}"],
       "smartStep": true,
       "console": "integratedTerminal"
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Debug SSR",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}/packages-private/vue-ssr/src"
     }
   ]
 }
