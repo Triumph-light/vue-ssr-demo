@@ -35,6 +35,7 @@ if (!isProduction) {
 // Serve HTML
 app.use('*all', async (req, res) => {
   try {
+    console.log('req', req, req.query)
     const url = req.originalUrl.replace(base, '')
 
     /** @type {string} */
@@ -51,11 +52,15 @@ app.use('*all', async (req, res) => {
       render = (await import('./dist/server/entry-server.js')).render
     }
 
-    const rendered = await render(url)
+    const rendered = await render(url, {
+      isStreamSsr: false,
+      query: req.query,
+    })
 
     const html = template
       .replace(`<!--app-head-->`, rendered.head ?? '')
       .replace(`<!--app-html-->`, rendered.html ?? '')
+      .replace(`/*app-state*/{}`, JSON.stringify(rendered.state ?? {}))
 
     res.status(200).set({ 'Content-Type': 'text/html' }).send(html)
   } catch (e) {
